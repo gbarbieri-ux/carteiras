@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fator Manual - Repactuação</title>
+
+  <link
+    href="https://static.bradesco.com.br/dsysliquid/dist/design-system-3.1.0/reset.bundle.min.css"
+    rel="stylesheet"
+  />
+  <link
+    href="https://static.bradesco.com.br/dsysliquid/dist/design-system-3.1.0/design-system.bundle.min.css"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --color-primary: #cc092f;
+      --color-font: #ffffff;
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --line: #dde3ee;
+      --text: #202735;
+      --muted: #5d6780;
+      --shadow: 0 10px 24px rgba(35, 43, 62, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body.brad-theme-classic {
+      margin: 0;
+      color: var(--text);
+      font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      min-height: 100vh;
+    }
+
+    .header {
+      top: 0;
+      position: sticky;
+      height: 72px;
+      z-index: 10;
+      border: solid rgba(0, 0, 0, 0.15);
+      border-width: 0 1px;
+      box-shadow: inset 0 0.5em 1.5em #0000001a, inset 0 0.125em 0.5em #00000026;
+      background: var(--color-primary);
+      color: var(--color-font);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+    }
+
+    .header-logo {
+      width: min(150px, 28vw);
+      max-width: 150px;
+      margin-left: 0;
+      filter: brightness(0) invert(1);
+      display: block;
+      height: auto;
+    }
+
+    .header-subtitle {
+      color: #fff;
+      font-size: 14px;
+      margin: 0;
+      margin-left: 0;
+      opacity: 0.95;
+    }
+
+    .header-button {
+      margin: 0;
+      width: auto;
+      border: 0;
+      background: transparent;
+      color: #fff;
+      cursor: pointer;
+      border-radius: 8px;
+      height: 38px;
+      padding: 0 10px;
+      font-weight: 700;
+    }
+
+    .content {
+      padding: 24px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .brad-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .brad-breadcrumb strong {
+      color: var(--text);
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 14px;
+    }
+
+    .table-wrap {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: auto;
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      min-width: 980px;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th,
+    td {
+      border-bottom: 1px solid #e7ebf3;
+      padding: 10px 8px;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    th {
+      background: var(--color-primary);
+      color: #fff;
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.03em;
+      font-weight: 700;
+    }
+
+    .table-pagination {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .table-pagination p {
+      margin: 0;
+      color: #60708a;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .page-size-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #4f5c76;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .page-size {
+      height: 32px;
+      border: 1px solid #ccd5e8;
+      border-radius: 8px;
+      background: #fff;
+      padding: 0 10px;
+      color: #2e3851;
+      font-weight: 600;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .btn-secondary {
+      border: 0;
+      border-radius: 999px;
+      height: 46px;
+      min-width: 130px;
+      padding: 0 20px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      background: linear-gradient(180deg, #8f1230 0%, #6c0c22 100%);
+      transition: filter 120ms ease;
+    }
+
+    .btn-secondary:hover {
+      filter: brightness(0.96);
+    }
+
+    @media (max-width: 980px) {
+      .content {
+        padding: 12px;
+      }
+
+      .page-title {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body class="brad-theme-classic">
+  <header class="header" role="banner">
+    <div class="header-left">
+      <div class="header-brand">
+        <img
+          class="header-logo"
+          src="https://assets.bradesco/content/dam/portal-bradesco/assets/common/img/bra-logo.png"
+          alt="Logo Bradesco"
+        />
+        <p class="header-subtitle">custodia e servicos financeiros</p>
+      </div>
+    </div>
+
+    <button class="header-button" aria-label="Sair da aplicacao" title="Sair da aplicacao" type="button">
+      Sair <span aria-hidden="true">↪</span>
+    </button>
+  </header>
+
+  <main class="content">
+    <nav class="brad-breadcrumb" aria-label="Breadcrumb">
+      <span>Swap</span>
+      <span>&gt;</span>
+      <span>Consulta Vencimento Automatico</span>
+      <span>&gt;</span>
+      <span>Detalhes Internacional</span>
+      <span>&gt;</span>
+      <strong>Fator Manual</strong>
+    </nav>
+
+    <h1 class="page-title" id="page_title">Fator Manual - Repactuação - Mercado Internacional</h1>
+
+    <section class="card" aria-label="Grid Repactuação">
+      <h2 style="margin:0;font-size:18px;color:#36425c;">Repactuação</h2>
+
+      <div class="table-wrap">
+        <table aria-label="Grid Repactuação">
+          <thead>
+            <tr>
+              <th>Ponta</th>
+              <th>Data Repactuação Libor</th>
+              <th>Data Fixing</th>
+              <th>Período Libor</th>
+              <th>Moeda Libor</th>
+            </tr>
+          </thead>
+          <tbody id="tbody_repactuacao"></tbody>
+        </table>
+      </div>
+
+      <div class="table-pagination">
+        <p id="pagination_total">total de itens 0</p>
+
+        <label class="page-size-wrap" for="page_size">
+          Itens por pagina
+          <select id="page_size" class="page-size" aria-label="Quantidade de itens por pagina">
+            <option value="10">10</option>
+            <option value="20">20</option>
+            <option value="50" selected>50</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button class="btn-secondary" id="btn_fechar" type="button">Fechar</button>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var btnFechar = document.getElementById("btn_fechar");
+      var pageTitle = document.getElementById("page_title");
+      var tbodyRepactuacao = document.getElementById("tbody_repactuacao");
+      var paginationTotal = document.getElementById("pagination_total");
+      var pageSizeSelect = document.getElementById("page_size");
+
+      var currentPage = 1;
+      var pageSize = 50;
+      var params = new URLSearchParams(window.location.search);
+      var mercadoAtual = (params.get("mercado") || "internacional").toLowerCase() === "nacional" ? "nacional" : "internacional";
+
+      function configurarCabecalho() {
+        if (mercadoAtual === "nacional") {
+          pageTitle.textContent = "Fator Manual - Repactuação - Mercado Nacional";
+          return;
+        }
+
+        pageTitle.textContent = "Fator Manual - Repactuação - Mercado Internacional";
+      }
+
+      var repactuacaoRows = [
+        {
+          ponta: "Receptora",
+          dataRepactuacaoLibor: "05/09/2026",
+          dataFixing: "03/09/2026",
+          periodoLibor: "6M",
+          moedaLibor: "USD"
+        },
+        {
+          ponta: "Pagadora",
+          dataRepactuacaoLibor: "05/10/2026",
+          dataFixing: "03/10/2026",
+          periodoLibor: "3M",
+          moedaLibor: "USD"
+        },
+        {
+          ponta: "Receptora",
+          dataRepactuacaoLibor: "05/11/2026",
+          dataFixing: "03/11/2026",
+          periodoLibor: "12M",
+          moedaLibor: "EUR"
+        },
+        {
+          ponta: "Pagadora",
+          dataRepactuacaoLibor: "05/12/2026",
+          dataFixing: "03/12/2026",
+          periodoLibor: "6M",
+          moedaLibor: "EUR"
+        }
+      ];
+
+      function getVisibleRows() {
+        var start = (currentPage - 1) * pageSize;
+        return repactuacaoRows.slice(start, start + pageSize);
+      }
+
+      function renderTable() {
+        var visibleRows = getVisibleRows();
+
+        tbodyRepactuacao.innerHTML = "";
+        visibleRows.forEach(function (item) {
+          var tr = document.createElement("tr");
+          tr.innerHTML =
+            "<td>" + item.ponta + "</td>" +
+            "<td>" + item.dataRepactuacaoLibor + "</td>" +
+            "<td>" + item.dataFixing + "</td>" +
+            "<td>" + item.periodoLibor + "</td>" +
+            "<td>" + item.moedaLibor + "</td>";
+          tbodyRepactuacao.appendChild(tr);
+        });
+
+        paginationTotal.textContent = "total de itens " + repactuacaoRows.length;
+      }
+
+      btnFechar.addEventListener("click", function () {
+        if (window.history.length > 1) {
+          window.history.back();
+          return;
+        }
+
+        window.location.href = "./fator-manual-manutencao-detalhe-internacional.html?mercado=" + mercadoAtual;
+      });
+
+      pageSizeSelect.addEventListener("change", function () {
+        pageSize = Number(pageSizeSelect.value);
+        currentPage = 1;
+        renderTable();
+      });
+
+      configurarCabecalho();
+      renderTable();
+    })();
+  </script>
+</body>
+</html>
